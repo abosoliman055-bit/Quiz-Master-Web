@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Master — Interactive Dark Glassmorphic Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen text-slate-100 antialiased selection:bg-indigo-500/30">
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto px-4 py-6 sm:py-8 min-h-screen flex flex-col">
+    <header class="glass-card rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex flex-wrap items-center justify-between gap-3">
+      <button id="brand-btn" type="button" class="flex items-center gap-2.5 text-left group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center text-lg shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition">⚡</span>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight leading-none">Quiz Master</h1>
+          <p class="text-[11px] text-slate-400 mt-0.5">Interactive OOP Web Edition</p>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-2 flex-wrap">
+        <button id="sound-toggle" type="button" title="Toggle Sound" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5">
+          <span id="sound-icon">🔊</span><span class="hidden sm:inline" id="sound-label">Sound On</span>
+        </button>
+        <button id="open-add-btn" type="button" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-medium text-cyan-300 hover:text-cyan-200">+ Add Question</button>
+        <button id="open-lb-btn" type="button" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-medium text-amber-300 hover:text-amber-200">🏆 Leaderboard</button>
+        <button id="export-btn" type="button" title="Export Questions JSON" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-medium text-slate-300">⬇ JSON</button>
+      </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col justify-center">
+      <section id="home-screen" class="grid md:grid-cols-5 gap-6 animate-fade-in">
+        <div class="md:col-span-3 glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/20 mb-2">READY TO PLAY</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Configure Your Quiz</h2>
+            <p class="text-sm text-slate-400 mt-1">Earn streak bonuses (+1 pt at 3x+ streak) before the timer runs out.</p>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label for="player-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Player Name</label>
+              <input id="player-name" type="text" maxlength="24" placeholder="Enter your name (e.g., Ahmed Soliman)" class="glass-input w-full rounded-xl px-4 py-2.5 text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="filter-category" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Category</label>
+                <select id="filter-category" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm"></select>
+              </div>
+              <div>
+                <label for="filter-difficulty" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Difficulty</label>
+                <select id="filter-difficulty" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm">
+                  <option value="All">All Levels</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+              <div>
+                <label for="question-count" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Questions</label>
+                <select id="question-count" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm">
+                  <option value="5">5 Questions</option>
+                  <option value="10" selected>10 Questions</option>
+                  <option value="15">15 Questions</option>
+                  <option value="999">All Available</option>
+                </select>
+              </div>
+            </div>
+            <p id="available-count" class="text-xs text-slate-400 font-mono"></p>
+            <button id="start-btn" type="button" class="w-full py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 hover:brightness-110 active:scale-[0.99] transition shadow-lg shadow-indigo-500/25">Start Quiz →</button>
+          </div>
+        </div>
+        <aside class="md:col-span-2 glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-base flex items-center gap-2">🏆 Top Scores</h3>
+              <span class="text-[11px] text-slate-400">Local + Seeded</span>
+            </div>
+            <div id="home-leaderboard" class="space-y-2.5"></div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-white/10">Shortcuts: Keys <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300">A–D</kbd> to answer, <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Enter</kbd> for next.</p>
+        </aside>
+      </section>
+      <section id="quiz-screen" class="hidden glass-card rounded-3xl p-6 sm:p-8 space-y-5 animate-fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="q-progress" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 font-mono">Q 1/10</span>
+            <span id="q-category" class="px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200"></span>
+            <span id="q-difficulty" class="px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-300"></span>
+          </div>
+          <div class="flex items-center gap-3 text-sm font-mono">
+            <span id="q-streak" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">🔥 0x</span>
+            <span id="q-score" class="font-bold text-cyan-300">Score: 0</span>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs text-slate-400 font-mono">
+            <span>Time Remaining</span>
+            <span id="timer-text">20s</span>
+          </div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div id="timer-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-300" style="width:100%"></div>
+          </div>
+        </div>
+        <h2 id="question-text" class="text-xl sm:text-2xl font-bold leading-snug pt-1"></h2>
+        <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="feedback-box" class="hidden rounded-2xl p-4 border text-sm space-y-1">
+          <p id="feedback-status" class="font-bold"></p>
+          <p id="feedback-exp" class="text-slate-300 text-xs leading-relaxed"></p>
+        </div>
+        <div class="flex justify-end">
+          <button id="next-btn" type="button" class="hidden px-6 py-2.5 rounded-xl font-semibold text-sm bg-indigo-500 hover:bg-indigo-400 transition">Next Question →</button>
+        </div>
+      </section>
+
+      <section id="result-screen" class="hidden space-y-6 animate-fade-in">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-4">
+          <span id="result-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300">QUIZ COMPLETE</span>
+          <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold"></h2>
+          <div class="flex justify-center items-baseline gap-3">
+            <span id="result-score" class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-300 font-mono"></span>
+            <span id="result-percent" class="text-lg font-bold text-slate-400 font-mono"></span>
+          </div>
+          <div class="flex justify-center gap-3 pt-2 flex-wrap">
+            <button id="retry-btn" type="button" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 transition">Play Again</button>
+            <button id="home-btn" type="button" class="glass-btn px-5 py-2.5 rounded-xl font-semibold text-sm">Change Settings</button>
+          </div>
+        </div>
+        <div class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="font-bold text-lg">Answer Review</h3>
+          <div id="review-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1 custom-scroll"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="add-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl w-full max-w-lg p-6 space-y-4 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg">Add New Question</h3>
+        <button id="close-add-btn" type="button" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form id="add-form" class="space-y-3">
+        <input id="new-text" required placeholder="Question text..." class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="new-cat" required placeholder="Category (e.g., Python)" class="glass-input w-full rounded-xl px-3.5 py-2 text-sm" />
+          <select id="new-diff" class="glass-input w-full rounded-xl px-3.5 py-2 text-sm">
+            <option value="Easy">Easy</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="new-opt-a" required placeholder="Option A" class="glass-input rounded-xl px-3.5 py-2 text-sm" />
+          <input id="new-opt-b" required placeholder="Option B" class="glass-input rounded-xl px-3.5 py-2 text-sm" />
+          <input id="new-opt-c" required placeholder="Option C" class="glass-input rounded-xl px-3.5 py-2 text-sm" />
+          <input id="new-opt-d" required placeholder="Option D" class="glass-input rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <select id="new-ans" class="glass-input rounded-xl px-3 py-2 text-sm">
+            <option value="A">Answer: A</option>
+            <option value="B">Answer: B</option>
+            <option value="C">Answer: C</option>
+            <option value="D">Answer: D</option>
+          </select>
+          <input id="new-exp" placeholder="Explanation (optional)" class="glass-input col-span-2 rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 transition">Save Question</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="lb-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg">🏆 Hall of Fame</h3>
+        <button id="close-lb-btn" type="button" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div id="modal-leaderboard" class="space-y-2.5 max-h-80 overflow-y-auto pr-1 custom-scroll"></div>
+      <div class="flex justify-between gap-2 pt-2 border-t border-white/10">
+        <button id="export-scores-btn" type="button" class="glass-btn px-3 py-1.5 rounded-xl text-xs">Export Scores JSON</button>
+        <button id="reset-data-btn" type="button" class="glass-btn px-3 py-1.5 rounded-xl text-xs text-rose-300 hover:text-rose-200">Reset Local Data</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

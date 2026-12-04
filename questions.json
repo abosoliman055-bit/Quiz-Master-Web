@@ -1,0 +1,156 @@
+[
+  {
+    "text": "Which keyword defines a function in Python?",
+    "category": "Python",
+    "difficulty": "Easy",
+    "options": {"A": "func", "B": "def", "C": "function", "D": "lambda"},
+    "answer": "B",
+    "explanation": "In Python, functions are defined using the 'def' keyword."
+  },
+  {
+    "text": "What does len([1, 2, 3]) return?",
+    "category": "Python",
+    "difficulty": "Easy",
+    "options": {"A": "2", "B": "3", "C": "4", "D": "Error"},
+    "answer": "B",
+    "explanation": "The len() function returns the number of items in a list (3)."
+  },
+  {
+    "text": "Which data type is immutable in Python?",
+    "category": "Python",
+    "difficulty": "Medium",
+    "options": {"A": "list", "B": "dict", "C": "tuple", "D": "set"},
+    "answer": "C",
+    "explanation": "Tuples are immutable sequences in Python."
+  },
+  {
+    "text": "Which function prints text to the console?",
+    "category": "Python",
+    "difficulty": "Easy",
+    "options": {"A": "show()", "B": "print()", "C": "echo()", "D": "write()"},
+    "answer": "B",
+    "explanation": "print() outputs text and objects to the console."
+  },
+  {
+    "text": "Which symbol starts a comment in Python?",
+    "category": "Python",
+    "difficulty": "Easy",
+    "options": {"A": "//", "B": "/*", "C": "#", "D": "--"},
+    "answer": "C",
+    "explanation": "Python uses the hash sign (#) for comments."
+  },
+  {
+    "text": "What does range(3) produce?",
+    "category": "Python",
+    "difficulty": "Medium",
+    "options": {"A": "1, 2, 3", "B": "0, 1, 2", "C": "0, 1, 2, 3", "D": "1, 2"},
+    "answer": "B",
+    "explanation": "range(3) produces 0, 1, and 2."
+  },
+  {
+    "text": "Which method adds an item to the end of a list?",
+    "category": "Python",
+    "difficulty": "Easy",
+    "options": {"A": "add()", "B": "append()", "C": "insert_end()", "D": "push()"},
+    "answer": "B",
+    "explanation": "append() adds an item to the end of a list."
+  },
+  {
+    "text": "What is the result of 10 + 5 * 2?",
+    "category": "Python",
+    "difficulty": "Easy",
+    "options": {"A": "30", "B": "20", "C": "25", "D": "15"},
+    "answer": "B",
+    "explanation": "Multiplication takes precedence: 5*2=10, 10+10=20."
+  },
+  {
+    "text": "Which keyword is used to handle errors?",
+    "category": "Python",
+    "difficulty": "Medium",
+    "options": {"A": "catch", "B": "except", "C": "error", "D": "handle"},
+    "answer": "B",
+    "explanation": "except is used in try/except blocks to catch exceptions."
+  },
+  {
+    "text": "What does input() always return?",
+    "category": "Python",
+    "difficulty": "Medium",
+    "options": {"A": "An int", "B": "A float", "C": "A string", "D": "A list"},
+    "answer": "C",
+    "explanation": "input() always returns user input as a string."
+  },
+  {
+    "text": "What is the capital of Egypt?",
+    "category": "General",
+    "difficulty": "Easy",
+    "options": {"A": "Alexandria", "B": "Cairo", "C": "Giza", "D": "Luxor"},
+    "answer": "B",
+    "explanation": "Cairo is the capital of Egypt."
+  },
+  {
+    "text": "How many days are in a leap year?",
+    "category": "General",
+    "difficulty": "Easy",
+    "options": {"A": "365", "B": "364", "C": "366", "D": "367"},
+    "answer": "C",
+    "explanation": "A leap year has 366 days."
+  },
+  {
+    "text": "Which company created Windows?",
+    "category": "General",
+    "difficulty": "Easy",
+    "options": {"A": "Apple", "B": "Google", "C": "Microsoft", "D": "IBM"},
+    "answer": "C",
+    "explanation": "Microsoft created the Windows OS."
+  },
+  {
+    "text": "What is the largest planet in our solar system?",
+    "category": "General",
+    "difficulty": "Easy",
+    "options": {"A": "Earth", "B": "Saturn", "C": "Jupiter", "D": "Neptune"},
+    "answer": "C",
+    "explanation": "Jupiter is the largest planet."
+  },
+  {
+    "text": "What does CPU stand for?",
+    "category": "General",
+    "difficulty": "Easy",
+    "options": {
+      "A": "Central Processing Unit",
+      "B": "Computer Power Unit",
+      "C": "Core Program Utility",
+      "D": "Central Program Update"
+    },
+    "answer": "A",
+    "explanation": "CPU stands for Central Processing Unit."
+  },
+  {
+    "text": "Which HTML tag defines an internal style sheet?",
+    "category": "Web Dev",
+    "difficulty": "Easy",
+    "options": {"A": "<script>", "B": "<css>", "C": "<style>", "D": "<design>"},
+    "answer": "C",
+    "explanation": "The <style> tag defines internal CSS."
+  },
+  {
+    "text": "What does CSS stand for?",
+    "category": "Web Dev",
+    "difficulty": "Easy",
+    "options": {
+      "A": "Computer Style Sheets",
+      "B": "Cascading Style Sheets",
+      "C": "Creative Styling System",
+      "D": "Colorful Style Syntax"
+    },
+    "answer": "B",
+    "explanation": "CSS stands for Cascading Style Sheets."
+  },
+  {
+    "text": "Which element embeds JavaScript in HTML?",
+    "category": "Web Dev",
+    "difficulty": "Easy",
+    "options": {"A": "<javascript>", "B": "<js>", "C": "<script>", "D": "<code>"},
+    "answer": "C",
+    "explanation": "The <script> tag is used for JavaScript."
+  }
+]
